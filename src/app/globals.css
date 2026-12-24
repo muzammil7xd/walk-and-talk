@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f8f6ed;
+  --blue: #124fff;
+  color: #151513;
+  background: var(--paper);
+  font-family: "Courier New", monospace;
+}
+.hero {
+  height: 100svh;
+  --ground: 17%;
+  --size: min(29svh, 21vw);
+  --tile: max(100vw, 780px);
+}
+.hero::after {
+  position: absolute; inset: 0; content: ""; pointer-events: none;
+  opacity: .22; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' width='170' height='170' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.8' d='M0 0h170v170H0z'/%3E%3C/svg%3E");
+}
+svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; overflow: visible }
+svg[stroke] { stroke: var(--blue) }
+header, footer {
+  font-size: clamp(10px,.84vw,14px); font-weight: bold; letter-spacing: .1em;
+}
+header { padding: 4svh 4.4vw 0 }
+button { cursor: pointer; padding-block: 12px; letter-spacing: inherit }
+.title { top: 33%; transform: translateY(-50%) }
+h1 {
+  font: 900 min(14.55vw,24svh)/1.06 "Bodoni Moda Variable",serif;
+  letter-spacing: -.033em; padding-right: .033em; white-space: nowrap;
+}
+h1 span, h1 b { display:inline-block; font-weight:inherit }
+h1 span { position:relative }
+.bleed { position:absolute; inset:0; font-style:normal; filter:blur(.045em); opacity:0 }
+.title p { margin-top: 2.6svh; font-size: clamp(14px,1.55vw,28px); letter-spacing: -.04em }
+em, strong { font-style: normal; color: var(--blue) }
+.note { font: 600 clamp(22px,2.15vw,44px)/1 Caveat,cursive; color: var(--blue); position: absolute }
+.note svg { stroke-width: 2.6 }
+.greeting { left: 10%; bottom: 101%; transform: rotate(-9deg) }
+.greeting svg { width: 1.9em; position: absolute; left: 108%; top: 64% }
+.plane { width: min(14vw,22svh); right: 10%; top: 43%; stroke-width:1.6 }
+.label { right: calc(50% + var(--size) * .42); bottom: calc(var(--ground) + var(--size) * .58); transform: rotate(-9deg); font-size: clamp(20px,1.95vw,36px) }
+.label svg { position:absolute; width: 3.4em; top: 115%; left: 36%; transform: rotate(13deg) }
+.strip { position: absolute; display:flex; width: var(--tile); left: calc((100% - var(--tile))/2); bottom: var(--ground); will-change: transform }
+.strip svg { flex: none; width: 100% }
+.far { opacity: .44; stroke-width: 1.5 }
+.marks { top: calc(100% - var(--ground)); bottom: auto }
+.rush { position:absolute; inset:0; opacity:0; width:100%; height:100%; stroke-width:1.5 }
+.guide { width: var(--size); height: var(--size); bottom: calc(var(--ground) - var(--size)*.025); position: absolute; left: 50%; transform: translateX(-50%) }
+.actor, canvas { width:100%; height:100% }
+.actor { opacity:0; transform-origin: 50% 98% }
+.shadow-ink { position:absolute; bottom: .8%; left:27%; width:46%; height:3%; border-radius:50%; background:#181815; transform:rotate(-2deg) }
+.dust i { position:absolute; left:50%; bottom:2%; width:3%; aspect-ratio:1; border:1.6px solid; border-radius:60% 40%; opacity:0 }
+.dust i:nth-child(odd) { background:currentColor; width:1.6% }
+.guide p { position:absolute; top:40%; text-align:center; background:var(--paper) }
+.ink-trail {
+  position:absolute; right:50%; bottom:-2.4%; width:175%; color:var(--blue);
+  transform-origin:100% 82%; opacity:0; will-change:transform,opacity;
+}
+.about, .skills, .office, .after-hours, .connect { position:absolute; inset:0; visibility:hidden }
+.wall {
+  position:absolute; top:31%; left:9%; right:9%; transform:translateY(-50%);
+  display:flex; align-items:center; justify-content:space-between;
+}
+.about-title { position:relative }
+.about-title .note { bottom:106%; transform:rotate(-5deg); white-space:nowrap }
+h2 { font:900 min(8.4vw,14svh)/1.16 "Bodoni Moda Variable",serif; letter-spacing:-.045em; white-space:nowrap }
+h2 span { display:inline-block }
+h2 span:last-child { color:var(--blue) }
+.about-title svg { width:94%; position:absolute; top:96% }
+.bio {
+  width:36vw; padding:2.3vw 2.6vw; font-size:min(1.31vw,2.4svh);
+  line-height:1.6; transform:rotate(-1.4deg); text-wrap:pretty;
+}
+.workspace {
+  position:absolute; left:50%; bottom:var(--ground); transform:translateX(-50%);
+  height:calc(var(--size) * .975); aspect-ratio:5/3;
+}
+.workspace svg { position:absolute; inset:0; width:100%; height:100% }
+.skills-heading { position:absolute; top:16%; inset-inline:0; width:fit-content; margin:auto; text-align:center }
+.skills-heading .note, .office .note, .after-hours .note { position:relative; transform:rotate(-4deg) }
+.skills-heading svg { position:absolute; width:95%; left:2.5% }
+.badge {
+  position:absolute; left:50%; bottom:calc(var(--ground) + var(--size)*.85);
+  width:min(29vw,47svh); height:24svh; text-align:center;
+  display:flex; flex-direction:column; justify-content:center; gap:.48em;
+  font-size:min(1.42vw,2.04svh); line-height:1.24;
+}
+.badge .badge-outline { position:absolute; inset:0; z-index:-1; width:100%; height:100% }
+.badge h3 { font:600 1.58em/1.05 Caveat,cursive; color:var(--blue); margin-bottom:.09em }
+.office-copy {
+  position:absolute; bottom:46%; left:7%; width:44%;
+  font-size:clamp(13px,1.28vw,23px);
+}
+.office h2, .after-hours h2 {
+  font-size:min(5.9vw,9svh); line-height:1.04; white-space:normal;
+  margin:.28em 0 .35em; text-wrap:balance;
+}
+.office .note, .after-hours .note { width:fit-content }
+.after-hours .office-copy { bottom:40%; width:39% }
+.after-hours .office-copy p:last-child { max-width:39ch; line-height:1.55; text-wrap:pretty }
+.meetup { position:absolute; right:4%; bottom:var(--ground); width:min(39vw,59svh) }
+.connect-copy { position:absolute; top:5%; width:100%; text-align:center }
+.connect-copy .note { position:relative; transform:rotate(-5deg); margin-bottom:4svh }
+.speech-bubble {
+  position:absolute; bottom:calc(var(--ground) + var(--size) * .97 + 1svh);
+  left:0; right:0; margin:auto; width:min(75vw,125svh); height:min(27svh,25vw);
+  text-align:center; transform-origin:50% 98%;
+}
+.speech-bubble svg { position:absolute; inset:0; width:100%; height:100%; stroke-width:3 }
+.speech-bubble path { vector-effect:non-scaling-stroke }
+.speech-bubble h2 {
+  position:relative; top:41%; translate:0 -50%; font-size:min(6.4vw,10.6svh);
+}
+.contact-links { display:flex; flex-wrap:wrap; justify-content:center; gap:1.6rem }
+.contact-links a {
+  position:relative; pointer-events:auto; display:flex; align-items:center; gap:1em;
+  min-height:48px; padding:.95em 1.4em; font-weight:bold; font-size:clamp(14px,1.18vw,21px);
+}
+.link-border { position:absolute; inset:0; width:100%; height:100%; stroke-width:2 }
+.link-border path { vector-effect:non-scaling-stroke }
+.contact-links a:hover, .contact-links a:focus-visible,
+.contact-links a svg:last-child { color:var(--blue) }
+.contact-links a:focus-visible { outline:2px dashed; outline-offset:4px }
+.role { color:var(--blue); font-weight:bold; font-size:1.18em; margin-bottom:.2em }
+.enter {
+  position:absolute; right:6%; bottom:var(--ground); width:min(39vw,57svh);
+  padding:0; pointer-events:auto; text-align:left;
+}
+.building { width:100% }
+.enter .note { margin:0 auto 3%; white-space:nowrap }
+.enter .note svg { position:absolute; width:1.9em; left:104%; top:47% }
+.enter:hover .note, .enter:focus-visible .note { text-decoration:underline }
+.enter:hover .door, .enter:focus-visible .door { fill:currentColor }
+.enter:focus-visible, .exit:focus-visible { outline:2px dashed var(--blue); outline-offset:4px }
+dialog {
+  margin:auto; color:inherit; pointer-events:auto; background:var(--paper);
+  width:100%; height:100%; max-height:none; max-width:none; overscroll-behavior:contain;
+}
+dialog::backdrop { background:transparent }
+html:has(dialog[open]) { overflow:hidden }
+.inside { margin:auto; max-width:1160px; padding:2svh 6vw 8svh; font-size:clamp(15px,1.2vw,19px) }
+.inside form { position:sticky; top:0; background:var(--paper); z-index:1; padding-block:10px; margin-bottom:4svh }
+.exit { display:flex; gap:12px; align-items:center; color:var(--blue); font-weight:bold; margin-left:auto }
+.inside h2 { font-size:clamp(38px,5vw,80px) }
+.work { display:grid; grid-template-columns:1fr 1fr; gap:4svh 4vw; margin-top:5svh }
+.work h3 { font-weight:bold; margin-bottom:.6em; border-top:1px solid; padding-top:.85em }
+.work p { line-height:1.6 }
+@media (prefers-reduced-motion:no-preference) {
+  dialog[open] { animation:enter-room .35s .46s both }
+  @keyframes enter-room { from { opacity:0; transform:scale(.95) } to { opacity:1; transform:scale(1) } }
+}
+footer { inset: auto 4.4vw 5svh }
+footer>div:first-of-type { position: absolute; left:50%; transform:translateX(-50%); white-space: nowrap }
+.meter { width: 8vw; height: 3px; background: #1515132b }
+.meter i { display:block; height:100%; background:var(--blue); transform-origin:left; transform:scaleX(.08) }
+@media (max-aspect-ratio: 1/1) {
+  .hero { --size: min(25svh,42vw); --tile: 125vw; --ground:19% }
+  .title { top:31% }
+  .greeting { bottom:119% }
+  .plane { top: 41%; width: 24vw }
+  .label { bottom:calc(var(--ground) + var(--size)*.9); right: 66%; }
+  .strip svg { stroke-width: 2 }
+  .far svg { transform:scaleY(1.35); transform-origin: bottom }
+  header svg:first-child:not(button svg) { width: 54px }
+  footer { bottom: 7svh; letter-spacing:.04em }
+  .title p { font-size: 3.8vw }
+  .wall { top:32%; flex-direction:column; gap:4svh }
+  h2 { font-size:min(14vw,8svh) }
+  .about-title .note { font-size:min(5vw,2.8svh) }
+  .bio { width:min(82vw,53svh); padding: min(5vw,3svh) min(6vw,4svh); font-size:min(3.7vw,2.2svh) }
+  .skills-heading { top:11% }
+  .skills-heading h2 { font-size:min(12vw,6svh) }
+  .skills-heading .note { font-size:min(5vw,2.5svh) }
+  .badge { width:45vw; height:18svh; font-size:min(2.85vw,1.58svh); letter-spacing:-.04em }
+  .badge h3 { font-size:1.5em; letter-spacing:normal }
+  .office-copy { top:16%; bottom:auto; width:86%; text-align:center; font-size:min(3.7vw,2svh) }
+  .office-copy .note { margin:auto; font-size:min(5vw,2.7svh) }
+  .office-copy h2 { font-size:min(10vw,5.8svh) }
+  .after-hours .office-copy { bottom:auto; width:86% }
+  .after-hours .office-copy p:last-child { margin:auto }
+  .meetup { width:min(44vw,34svh); right:1% }
+  .chapter { max-width:22vw }
+  .connect-copy { top:8% }
+  .connect-copy .note { margin-bottom:3svh }
+  .speech-bubble { width:95vw; height:min(21svh,45vw) }
+  .speech-bubble h2 { font-size:8.1vw }
+  .contact-links { gap:1.6svh 4vw; width:min(94%,360px); margin:auto }
+  .contact-links a { font-size:clamp(12px,3.6vw,16px); gap:.65em; padding:.85em 1em }
+  .contact-links a:first-child { justify-content:center; width:100% }
+  .enter { right:2%; width:min(43vw,32svh) }
+  .enter .note { font-size:min(4.6vw,2.4svh) }
+  .work { grid-template-columns:1fr }
+  .inside .note { font-size:21px }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  header { padding-top:1svh }
+  .greeting { left:22%; font-size:16px }
+  .title { top:32% }
+  .label { display:none }
+  .hero { --tile: 100vw; --size: 26svh }
+  .strip:not(.marks) svg { transform-origin: bottom; scale: 1 .74 }
+  .about-title .note { font-size:4svh }
+  .bio { padding:3svh 4svh }
+  .office-copy { bottom:37%; font-size:3.1svh }
+  .office .note, .skills-heading .note, .after-hours .note { font-size:4svh }
+  .after-hours .office-copy { bottom:30% }
+  .connect-copy { top:3% }
+  .connect-copy .note { font-size:5svh; margin-bottom:4svh }
+  .speech-bubble { height:24svh }
+  .contact-links { gap:2vw }
+  .contact-links a { font-size:clamp(11px,2.9svh,15px); padding:.65em .85em; min-height:40px }
+  .enter { width:52svh }
+  .skills-heading h2 { font-size:11svh }
+  footer { bottom:3svh }
+}
+@media (prefers-reduced-motion: reduce) {
+  .replay, footer { display:none }
+  .hero { height:auto; overflow:clip }
+  .hero header { position:absolute; top:0 }
+  .hero .camera { position:relative; height:100svh; margin-bottom:450svh }
+  .about { visibility:visible }
+  .wall { top:135% }
+  .workspace { display:none }
+  .skills, .office, .after-hours { visibility:visible; height:78svh; top:168% }
+  .skills ul {
+    position:absolute; inset:39% 0 auto; display:grid; place-items:center;
+    grid-template-columns:repeat(2,1fr); row-gap:1svh;
+  }
+  .badge { position:relative; inset:auto; isolation:isolate }
+  .office { top:246% }
+  .office + .office { top:324% }
+  .after-hours { top:402% }
+  .connect { visibility:visible; top:480%; height:70svh }
+  .connect-copy { top:12% }
+  .speech-bubble { bottom:9% }
+  .meetup { bottom:0 }
+  .office-copy { bottom:35% }
+  .enter { bottom:0 }
+}
